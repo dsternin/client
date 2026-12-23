@@ -1309,7 +1309,7 @@ export default function TipTapButtons({
         ) : null}
         {isThesaurus && termEditorMode ? (
           <Button variant="contained" color="secondary" onClick={onEditSynonyms}>
-            Редактировать синонимы
+            Редактировать смежные понятия
           </Button>
         ) : null}
 

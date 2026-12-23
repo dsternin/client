@@ -96,7 +96,7 @@ function buildSynonymMatchHintBlock(synonym) {
     content: [
       {
         type: "text",
-        text: `Синоним: ${synonym}`,
+        text: `Смежное понятие: ${synonym}`,
         marks: [
           { type: "textStyle", attrs: { color: "#6b7280" } },
           { type: "italic" },
@@ -1224,12 +1224,12 @@ export default function Reader() {
       />
 
       <Dialog open={synonymsDialogOpen} onClose={() => setSynonymsDialogOpen(false)} fullWidth maxWidth="sm">
-        <DialogTitle>Редактировать синонимы</DialogTitle>
+        <DialogTitle>Редактировать смежные понятия</DialogTitle>
         <DialogContent>
           <TextField
             autoFocus
             fullWidth
-            label="Синонимы через запятую"
+            label="Смежные понятия через запятую"
             value={synonymsDraft}
             onChange={(e) => setSynonymsDraft(e.target.value)}
             sx={{ mt: 1 }}
