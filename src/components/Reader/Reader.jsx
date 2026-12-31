@@ -1147,9 +1147,16 @@ export default function Reader() {
           </Box>
         )}
 
-        {isLoaded && isThesaurus && edit && thesaurusEditorOpen ? (
-          <Box sx={{ mt: { xs: 4, md: 3 } }}>
-            <EditorContent editor={editor} />
+        <Box
+          sx={{
+            mt:
+              isLoaded && isThesaurus && edit && thesaurusEditorOpen
+                ? { xs: 4, md: 3 }
+                : 0,
+          }}
+        >
+          <EditorContent editor={editor} />
+          {isLoaded && isThesaurus && edit && thesaurusEditorOpen ? (
             <Box sx={{ mt: 2, display: "flex", gap: 1 }}>
               <Button variant="contained" color="success" onClick={saveAndExit}>
                 Сохранить термин
@@ -1164,10 +1171,8 @@ export default function Reader() {
                 Назад
               </Button>
             </Box>
-          </Box>
-        ) : (
-          <EditorContent editor={editor} />
-        )}
+          ) : null}
+        </Box>
       </div>
 
       <Dialog open={thesaurusModalOpen} onClose={() => setThesaurusModalOpen(false)} fullWidth maxWidth="sm">
